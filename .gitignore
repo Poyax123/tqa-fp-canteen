@@ -1,0 +1,4 @@
+.env
+secrets.robot
+node_modules
+venv
