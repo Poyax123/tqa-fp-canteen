@@ -1,0 +1,231 @@
+{
+ "results": [
+  {
+   "id": "TC-F01",
+   "status": "Pass",
+   "actual": "All 4 sample items are listed with name, price, and stock (Fried Egg shows Sold out)"
+  },
+  {
+   "id": "TC-F02",
+   "status": "Pass",
+   "actual": "Cart shows Chicken Adobo with quantity 2"
+  },
+  {
+   "id": "TC-F03",
+   "status": "Pass",
+   "actual": "Cart total shown: 130.00"
+  },
+  {
+   "id": "TC-F04",
+   "status": "Pass",
+   "actual": "Total after quantity change: 75.00; after removing Iced Tea: 55.00"
+  },
+  {
+   "id": "TC-F05",
+   "status": "Pass",
+   "actual": "Message: 'Only 5 left'; cart total 0.00"
+  },
+  {
+   "id": "TC-F06",
+   "status": "Pass",
+   "actual": "Pancit Canton x5 added; total 200.00"
+  },
+  {
+   "id": "TC-F07",
+   "status": "Pass",
+   "actual": "Fried Egg shows 'Sold out' and the Add button is disabled"
+  },
+  {
+   "id": "TC-F08",
+   "status": "Pass",
+   "actual": "Message: 'Your cart is empty'; orders before 5, after 5"
+  },
+  {
+   "id": "TC-F09",
+   "status": "Pass",
+   "actual": "Message: 'Name must be 1 to 50 characters.'; orders 5 -> 5; Iced Tea stock 30"
+  },
+  {
+   "id": "TC-F10",
+   "status": "Pass",
+   "actual": "Order number 104 shown; status pending; Chicken Adobo stock 10"
+  },
+  {
+   "id": "TC-F11",
+   "status": "Pass",
+   "actual": "Status shown: pending"
+  },
+  {
+   "id": "TC-F12",
+   "status": "Pass",
+   "actual": "Message: 'Order not found'"
+  },
+  {
+   "id": "TC-F13",
+   "status": "Pass",
+   "actual": "Orders 100, 101, 102 listed with number, items, total, status; pending order 101 is above 100 and 102"
+  },
+  {
+   "id": "TC-F14",
+   "status": "Pass",
+   "actual": "Status after first click: ready; after second click: claimed"
+  },
+  {
+   "id": "TC-F15",
+   "status": "Pass",
+   "actual": "Message: 'Invalid status change. An order must go pending &gt; ready &gt; claimed.'; status of order 103 is pending"
+  },
+  {
+   "id": "TC-F16",
+   "status": "Pass",
+   "actual": "Message: 'Saved Rice.'; saved row (cents, stock): (1000, 50)"
+  },
+  {
+   "id": "TC-F17",
+   "status": "Pass",
+   "actual": "Message: 'Saved Water.'; saved stock: 999"
+  },
+  {
+   "id": "TC-F18",
+   "status": "Pass",
+   "actual": "Message: 'Stock must be a whole number from 0 to 999.'; item saved: False"
+  },
+  {
+   "id": "TC-F19",
+   "status": "Pass",
+   "actual": "Message: 'Price must be greater than 0 and at most 9999.99, with up to 2 decimal places.'; item saved: False"
+  },
+  {
+   "id": "TC-F20",
+   "status": "Pass",
+   "actual": "Message: 'Saved Sugar packet.'; saved price in cents: 1"
+  },
+  {
+   "id": "TC-F21",
+   "status": "Pass",
+   "actual": "Message: 'Invalid username or password.'; /staff/orders returns 302"
+  },
+  {
+   "id": "TC-F22",
+   "status": "Pass",
+   "actual": "Orders 3, Claimed 2, Total sales 170.00"
+  },
+  {
+   "id": "TC-F23",
+   "status": "Pass",
+   "actual": "Orders 0, Claimed 0, Total sales 0.00"
+  },
+  {
+   "id": "TC-F24",
+   "status": "Pass",
+   "actual": "Message: 'Please select a valid date.'; page still shows 'Showing: 2026-12-02' with orders 3"
+  },
+  {
+   "id": "TC-NF05",
+   "status": "Pass",
+   "actual": "/staff/orders -> 302 /staff/login; /staff/menu -> 302 /staff/login; /staff/sales -> 302 /staff/login"
+  },
+  {
+   "id": "TC-NF07",
+   "status": "Pass",
+   "actual": "Menu shows 40.50 and 55.00"
+  },
+  {
+   "id": "TC-API01",
+   "status": "Pass",
+   "actual": "Status 200; 10 items; keys ['item_id', 'name', 'price', 'stock']"
+  },
+  {
+   "id": "TC-API02",
+   "status": "Pass",
+   "actual": "Status 201; body {\"order_id\": 104, \"status\": \"pending\", \"total\": 110.0}"
+  },
+  {
+   "id": "TC-API03",
+   "status": "Pass",
+   "actual": "Status 400; body {\"error\": \"Only 5 left\", \"item\": \"Pancit Canton\"}; orders 5 -> 5"
+  },
+  {
+   "id": "TC-API04",
+   "status": "Pass",
+   "actual": "Status 200; body {\"items\": [{\"name\": \"Chicken Adobo\", \"quantity\": 1}], \"order_id\": 101, \"status\": \"pending\", \"total\": 55.0}"
+  },
+  {
+   "id": "TC-API05",
+   "status": "Pass",
+   "actual": "Status 404; body {\"error\": \"Order not found\"}"
+  },
+  {
+   "id": "TC-API06",
+   "status": "Pass",
+   "actual": "Status 200; body {\"order_id\": 101, \"status\": \"ready\"}"
+  },
+  {
+   "id": "TC-API07",
+   "status": "Pass",
+   "actual": "Status 400; body {\"error\": \"Invalid status change. An order must go pending > ready > claimed.\"}; order 103 is pending"
+  },
+  {
+   "id": "TC-API08",
+   "status": "Pass",
+   "actual": "Status 200; body {\"claimed\": 2, \"date\": \"2026-12-02\", \"orders\": 3, \"total_sales\": 170.0}"
+  }
+ ],
+ "probes": [
+  {
+   "probe": "Remove-from-cart request with a non-numeric item_id",
+   "result": "HTTP 500",
+   "ok": false
+  },
+  {
+   "probe": "Track order with very long number",
+   "result": "HTTP 200",
+   "ok": true
+  },
+  {
+   "probe": "Name with HTML tags is escaped on the staff page",
+   "result": "escaped",
+   "ok": true
+  },
+  {
+   "probe": "Place order twice by re-submitting the same form after success (cart already cleared)",
+   "result": "second submit message: 'Order placed! Keep your order number to check the status. | Your cart is empty'",
+   "ok": true
+  },
+  {
+   "probe": "Staff login page accepts unlimited wrong passwords (no lockout)",
+   "result": "10 wrong attempts all answered with HTTP {200}",
+   "ok": false
+  },
+  {
+   "probe": "State-changing POST without any CSRF token is accepted",
+   "result": "POST /cart/add without token -> HTTP 302 (no token required)",
+   "ok": false
+  },
+  {
+   "probe": "Cart quantity field larger than 20 for one item via two adds",
+   "result": "You can order at most 20 of one item.",
+   "ok": true
+  },
+  {
+   "probe": "API: POST /api/orders with item_id as text",
+   "result": "HTTP 400 {\"error\": \"item_id must be a number.\"}",
+   "ok": true
+  },
+  {
+   "probe": "API: POST /api/orders with body that is a JSON list",
+   "result": "HTTP 400",
+   "ok": true
+  },
+  {
+   "probe": "API: sales with date missing",
+   "result": "HTTP 400 {\"error\": \"Please select a valid date.\"}",
+   "ok": true
+  },
+  {
+   "probe": "Staff adds item with HTML in the name",
+   "result": "escaped on menu page",
+   "ok": true
+  }
+ ]
+}
