@@ -1,0 +1,39 @@
+:root { --navy:#1F3A5F; --line:#d0d6e0; --bg:#f6f8fb; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Arial, Helvetica, sans-serif; background:var(--bg); color:#1b1f24; line-height:1.4; }
+.topbar { background:var(--navy); color:#fff; display:flex; justify-content:space-between; align-items:center; padding:10px 16px; flex-wrap:wrap; gap:8px; }
+.brand { font-weight:bold; font-size:1.1rem; }
+nav a { color:#fff; margin-left:14px; text-decoration:underline; }
+main { max-width:1000px; margin:0 auto; padding:16px; }
+.grid { display:grid; grid-template-columns: 1fr 340px; gap:20px; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+.panel { background:#fff; border:1px solid var(--line); padding:12px; border-radius:6px; }
+.narrow { max-width:360px; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse: collapse; width:100%; background:#fff; }
+th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:middle; }
+th { background:#eef1f6; }
+.num { text-align:right; }
+input { padding:6px; border:1px solid #888; border-radius:4px; max-width:100%; }
+.panel input:not([size]) { width:100%; margin-bottom:8px; }
+label { display:block; font-size:.9rem; margin:6px 0 2px; }
+.inline { display:flex; gap:6px; align-items:center; }
+.inline label { margin:0; }
+.wrap { flex-wrap:wrap; }
+button { padding:6px 12px; border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:4px; cursor:pointer; }
+button.primary { background:var(--navy); color:#fff; }
+button:disabled { background:#ddd; color:#777; border-color:#bbb; cursor:not-allowed; }
+.msg { padding:10px 12px; border-radius:4px; margin-bottom:12px; font-weight:bold; }
+.msg.error { background:#fdecea; border:1px solid #b00020; color:#b00020; }
+.msg.success { background:#e6f4ea; border:1px solid #2e8b4f; color:#1d6b38; }
+.error-text { color:#b00020; font-weight:bold; }
+.soldout { color:#b00020; font-weight:bold; }
+.muted { color:#666; }
+.total { font-size:1.1rem; }
+.badge { padding:2px 8px; border-radius:4px; font-weight:bold; border:1px solid; }
+.badge.pending { background:#ffe9b5; border-color:#d9a400; }
+.badge.ready { background:#d5f0dc; border-color:#2e8b4f; }
+.badge.claimed { background:#e6e6e6; border-color:#888; }
+.cards { display:flex; gap:12px; flex-wrap:wrap; }
+.card { background:#fff; border:1px solid var(--line); border-radius:6px; padding:14px; min-width:150px; flex:1; text-align:center; }
+.card strong { display:block; font-size:1.6rem; color:var(--navy); margin-top:6px; }

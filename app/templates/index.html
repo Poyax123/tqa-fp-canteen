@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+{% if placed %}
+<div class="msg success" id="order-placed">Your order number is <strong id="order-number">{{ placed }}</strong>. Status: pending.</div>
+{% endif %}
+<div class="grid">
+  <section>
+    <h2>Today's Menu</h2>
+    <div class="table-wrap">
+    <table id="menu-table">
+      <thead><tr><th>Item</th><th>Price</th><th>Stock</th><th>Order</th></tr></thead>
+      <tbody>
+      {% for i in items %}
+        <tr>
+          <td class="item-name">{{ i.name }}</td>
+          <td class="item-price">{{ i.price_cents|money }}</td>
+          <td class="item-stock">{% if i.stock == 0 %}<span class="soldout">Sold out</span>{% else %}{{ i.stock }}{% endif %}</td>
+          <td>
+            <form method="post" action="{{ url_for('cart_add') }}" class="inline">
+              <input type="hidden" name="item_id" value="{{ i.item_id }}">
+              <input id="qty-{{ i.item_id }}" name="quantity" value="1" size="3" aria-label="Quantity for {{ i.name }}">
+              <button id="add-{{ i.item_id }}" type="submit" {% if i.stock == 0 %}disabled{% endif %}>Add</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Track your order</h2>
+    <form method="get" action="{{ url_for('index') }}" class="inline">
+      <input id="track-order-no" name="order_no" value="{{ order_no }}" placeholder="Order number" aria-label="Order number">
+      <button id="check-status" type="submit">Check status</button>
+    </form>
+    {% if track %}
+      {% if track.status %}<p>Status: <span id="order-status" class="badge {{ track.status }}">{{ track.status }}</span></p>
+      {% else %}<p id="track-message" class="error-text">{{ track.error }}</p>{% endif %}
+    {% endif %}
+  </section>
+
+  <aside class="panel">
+    <h2>Your cart</h2>
+    <div id="cart">
+    {% if lines %}
+      <table>
+        {% for l in lines %}
+        <tr>
+          <td>{{ l.item.name }}</td>
+          <td>
+            <form method="post" action="{{ url_for('cart_update') }}" class="inline">
+              <input type="hidden" name="item_id" value="{{ l.item.item_id }}">
+              <input name="quantity" value="{{ l.qty }}" size="3" aria-label="Cart quantity for {{ l.item.name }}">
+              <button type="submit">Update</button>
+            </form>
+          </td>
+          <td class="num">{{ l.line_cents|money }}</td>
+          <td>
+            <form method="post" action="{{ url_for('cart_remove') }}">
+              <input type="hidden" name="item_id" value="{{ l.item.item_id }}">
+              <button type="submit" aria-label="Remove {{ l.item.name }}">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p class="muted">Your cart is empty</p>
+    {% endif %}
+    </div>
+    <p class="total">Total: <strong id="cart-total">{{ total|money }}</strong></p>
+    <form method="post" action="{{ url_for('order_submit') }}">
+      <label for="student-name">Your name</label>
+      <input id="student-name" name="student_name" maxlength="200" autocomplete="off">
+      <button id="place-order" type="submit" class="primary">Place pre-order</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}

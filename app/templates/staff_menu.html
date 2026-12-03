@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Menu management{% endblock %}
+{% block content %}
+<h2>Add menu item</h2>
+<form method="post" action="{{ url_for('staff_menu_add') }}" class="panel inline wrap">
+  <label for="new-name">Name</label><input id="new-name" name="name">
+  <label for="new-price">Price</label><input id="new-price" name="price" size="8">
+  <label for="new-stock">Stock</label><input id="new-stock" name="stock" size="5">
+  <button id="save-new" type="submit" class="primary">Save</button>
+</form>
+<h2>Edit price and stock</h2>
+<div class="table-wrap">
+<table id="menu-edit-table">
+  <thead><tr><th>Item</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+  <tbody>
+  {% for i in items %}
+    <tr>
+      <td>{{ i.name }}<form id="edit-{{ i.item_id }}" method="post" action="{{ url_for('staff_menu_edit', item_id=i.item_id) }}"></form></td>
+      <td><input form="edit-{{ i.item_id }}" id="price-{{ i.item_id }}" name="price" size="8" value="{{ i.price_cents|money|replace(',', '') }}" aria-label="Price of {{ i.name }}"></td>
+      <td><input form="edit-{{ i.item_id }}" id="stock-{{ i.item_id }}" name="stock" size="5" value="{{ i.stock }}" aria-label="Stock of {{ i.name }}"></td>
+      <td><button form="edit-{{ i.item_id }}" id="save-{{ i.item_id }}" type="submit">Save</button></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

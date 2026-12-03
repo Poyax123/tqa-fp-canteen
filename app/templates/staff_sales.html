@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Daily sales summary{% endblock %}
+{% block content %}
+<h2>Daily Sales Summary</h2>
+<form method="get" class="inline wrap">
+  <label for="sales-date">Date</label>
+  <input id="sales-date" name="date" value="{{ date_value }}" placeholder="YYYY-MM-DD">
+  <button id="show-summary" type="submit" class="primary">Show summary</button>
+</form>
+<p class="muted">Showing: {{ summary.date }}</p>
+<div class="cards">
+  <div class="card"><div>Orders</div><strong id="sum-orders">{{ summary.orders }}</strong></div>
+  <div class="card"><div>Claimed orders</div><strong id="sum-claimed">{{ summary.claimed }}</strong></div>
+  <div class="card"><div>Total sales (claimed)</div><strong id="sum-total">{{ summary.total_cents|money }}</strong></div>
+</div>
+{% endblock %}

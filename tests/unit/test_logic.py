@@ -1,0 +1,104 @@
+"""Unit tests for the business rules in app/logic.py (validation, totals, status flow)."""
+import pytest
+import logic
+
+
+# ---- price: greater than 0, max 9999.99, up to 2 decimals (REQ-F11) ----
+@pytest.mark.parametrize("text,cents", [("0.01", 1), ("55", 5500), ("55.5", 5550), ("9999.99", 999999)])
+def test_price_valid_values(text, cents):
+    assert logic.parse_price(text) == (cents, None)
+
+
+@pytest.mark.parametrize("text", ["0", "0.00", "-5", "abc", "", "10.999", "10000.00", "1e3"])
+def test_price_invalid_values(text):
+    value, error = logic.parse_price(text)
+    assert value is None and error
+
+
+# ---- stock: whole number 0 to 999 (REQ-F11) ----
+@pytest.mark.parametrize("text,expected", [("0", 0), ("1", 1), ("999", 999)])
+def test_stock_boundaries_accepted(text, expected):
+    assert logic.parse_stock(text) == (expected, None)
+
+
+@pytest.mark.parametrize("text", ["1000", "-1", "2.5", "abc", ""])
+def test_stock_invalid_values(text):
+    value, error = logic.parse_stock(text)
+    assert value is None and error
+
+
+# ---- quantity: whole number 1 to 20 ----
+@pytest.mark.parametrize("value", [1, 20, "5"])
+def test_quantity_valid(value):
+    qty, error = logic.parse_quantity(value)
+    assert error is None and qty == int(value)
+
+
+@pytest.mark.parametrize("value", [0, 21, -1, "2.5", "x", None, True, 2.0])
+def test_quantity_invalid(value):
+    qty, error = logic.parse_quantity(value)
+    assert qty is None and error
+
+
+# ---- name: 1 to 50 characters ----
+def test_name_limits():
+    assert logic.validate_name("A" * 50) == ("A" * 50, None)
+    assert logic.validate_name("A" * 51)[1]
+    assert logic.validate_name("")[1]
+    assert logic.validate_name("   ")[1]
+    assert logic.validate_name("  Juan  ") == ("Juan", None)
+
+
+# ---- "Only X left" stock message (REQ-F04) ----
+def test_stock_message_above_stock():
+    assert logic.stock_error(stock=5, in_cart=0, requested=6) == "Only 5 left"
+
+
+def test_stock_message_equal_to_stock_is_ok():
+    assert logic.stock_error(stock=5, in_cart=0, requested=5) is None
+
+
+def test_stock_message_counts_items_already_in_cart():
+    assert logic.stock_error(stock=5, in_cart=3, requested=3) == "Only 2 left"
+
+
+def test_stock_message_sold_out():
+    assert logic.stock_error(stock=0, in_cart=0, requested=1) == "Only 0 left"
+
+
+# ---- cart total and money format (REQ-F03, REQ-NF07) ----
+def test_cart_total_sums_price_times_quantity():
+    assert logic.cart_total([(5500, 2), (2000, 1)]) == 13000
+
+
+def test_cart_total_empty_cart_is_zero():
+    assert logic.cart_total([]) == 0
+
+
+@pytest.mark.parametrize("cents,text", [(0, "0.00"), (5, "0.05"), (5500, "55.00"), (4050, "40.50"), (124500, "1,245.00")])
+def test_format_money_two_decimals(cents, text):
+    assert logic.format_money(cents) == text
+
+
+# ---- order status flow: pending -> ready -> claimed (REQ-F10) ----
+@pytest.mark.parametrize("current,new", [("pending", "ready"), ("ready", "claimed")])
+def test_valid_status_transitions(current, new):
+    assert logic.can_transition(current, new) is True
+
+
+@pytest.mark.parametrize("current,new", [
+    ("pending", "claimed"), ("ready", "pending"), ("claimed", "pending"),
+    ("claimed", "ready"), ("pending", "pending"), ("pending", "cancelled")])
+def test_invalid_status_transitions(current, new):
+    assert logic.can_transition(current, new) is False
+
+
+# ---- date validation for the sales summary (REQ-F12) ----
+def test_valid_date():
+    assert logic.parse_date("2026-12-02") == ("2026-12-02", None)
+
+
+@pytest.mark.parametrize("text", ["2026-13-45", "2026-02-30", "12/02/2026", "", None, "abcd-ef-gh"])
+def test_invalid_date(text):
+    value, error = logic.parse_date(text)
+    assert value is None and error == "Please select a valid date."
