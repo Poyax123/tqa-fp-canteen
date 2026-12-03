@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Staff login{% endblock %}
+{% block content %}
+<h2>Staff login</h2>
+<form method="post" class="panel narrow">
+  <label for="username">Username</label>
+  <input id="username" name="username" autocomplete="username">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password">
+  <button id="login" type="submit" class="primary">Login</button>
+</form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<h2>Orders</h2>
+<div class="table-wrap">
+<table id="orders-table">
+  <thead><tr><th>Order #</th><th>Student</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr id="order-{{ r.order.order_id }}">
+      <td><strong>{{ r.order.order_id }}</strong></td>
+      <td>{{ r.order.student_name }}</td>
+      <td>{{ r["items"] }}</td>
+      <td class="num">{{ r.order.total_cents|money }}</td>
+      <td><span class="badge {{ r.order.status }}">{{ r.order.status }}</span></td>
+      <td>
+        {% if r.order.status == 'pending' %}
+          <form method="post" action="{{ url_for('staff_set_status', order_id=r.order.order_id) }}"><input type="hidden" name="status" value="ready"><button id="mark-ready-{{ r.order.order_id }}" class="primary">Mark ready</button></form>
+        {% elif r.order.status == 'ready' %}
+          <form method="post" action="{{ url_for('staff_set_status', order_id=r.order.order_id) }}"><input type="hidden" name="status" value="claimed"><button id="mark-claimed-{{ r.order.order_id }}" class="primary">Mark claimed</button></form>
+        {% else %}-{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
