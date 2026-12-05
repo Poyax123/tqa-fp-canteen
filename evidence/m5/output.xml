@@ -1,0 +1,4348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.3 on win32)" generated="2026-12-06T00:30:04.980016" rpa="false" schemaversion="5">
+<suite id="s1" name="Robot" source="C:\Users\HP - Ryzen 5 13th G\tqa-fp-canteen\tests\robot">
+<suite id="s1-s1" name="Ui Staff" source="C:\Users\HP - Ryzen 5 13th G\tqa-fp-canteen\tests\robot\ui_staff.robot">
+<test id="s1-s1-t1" name="TC-F14 Order Moves From Pending To Ready To Claimed" line="9">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:30:05.744996" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:30:05.837994" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:30:06.565016" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:30:06.566020" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:30:05.743998" elapsed="0.822022"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:30:06.567027" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:30:06.566020" elapsed="0.001007"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:30:05.742999" elapsed="0.824028"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:30:06.577024" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000016049D86840&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:30:06.568019" elapsed="0.009005"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:06.578020" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:06.578020" elapsed="0.000999"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:06.579019" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:06.579019" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:06.578020" elapsed="0.000999"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:06.578020" elapsed="0.000999"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:06.579019" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:06.579019" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:06.579019" elapsed="0.001012"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:30:06.580031" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:30:13.413661" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:30:13.413661" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:30:06.580031" elapsed="6.838632">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:13.419665" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:30:06.568019" elapsed="6.851646">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:30:05.724491" elapsed="7.695174">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:30:13.420669" elapsed="2.315470"/>
+</kw>
+<doc>REQ-F10</doc>
+<tag>REQ-F10</tag>
+<tag>staff</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:30:05.723490" elapsed="10.012649">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s1-t2" name="TC-F15 Skipping A Status Is Rejected" line="19">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:30:15.739141" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:30:15.837141" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:30:16.372152" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:30:16.373149" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:30:15.738139" elapsed="0.635010"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:30:16.373149" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:30:16.373149" elapsed="0.001002"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:30:15.738139" elapsed="0.636012"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:30:16.376157" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000016049DD71A0&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:30:16.375151" elapsed="0.001006"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:16.376157" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:16.376157" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:16.376157" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:16.376157" elapsed="0.001011"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:16.376157" elapsed="0.001011"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:16.376157" elapsed="0.001011"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:16.377168" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:16.377168" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:16.377168" elapsed="0.000000"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:30:16.378154" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:30:20.278942" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-2.png"&gt;&lt;img src="selenium-screenshot-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:30:20.278942" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:30:16.377168" elapsed="3.902776">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:20.279944" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:30:16.374151" elapsed="3.906793">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:30:15.738139" elapsed="4.542805">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:30:20.280944" elapsed="2.293005"/>
+</kw>
+<doc>REQ-F10, negative. The hidden form value is changed to claimed, like a hand-made request.</doc>
+<tag>negative</tag>
+<tag>REQ-F10</tag>
+<tag>staff</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:30:15.737140" elapsed="6.836809">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s1-t3" name="TC-F21 Wrong Password Shows Error" line="28">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:30:22.575952" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:30:22.683196" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:30:23.285729" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:30:23.285729" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:30:22.575952" elapsed="0.709777"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:30:23.286727" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:30:23.286727" elapsed="0.000000"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:30:22.575952" elapsed="0.710775"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:30:23.288724" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000016049E541D0&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:30:23.287727" elapsed="0.000997"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:23.288724" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:23.288724" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:23.289717" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:23.289717" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:23.288724" elapsed="0.000993"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:23.288724" elapsed="0.000993"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:23.289717" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:23.289717" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:23.289717" elapsed="0.000000"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:30:23.290720" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:30:27.132202" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-3.png"&gt;&lt;img src="selenium-screenshot-3.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:30:27.132202" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:30:23.289717" elapsed="3.843486">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:27.133203" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:30:23.287727" elapsed="3.845476">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:30:22.574954" elapsed="4.559244">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:30:27.134198" elapsed="2.380697"/>
+</kw>
+<doc>REQ-NF05, negative</doc>
+<tag>negative</tag>
+<tag>REQ-NF05</tag>
+<tag>smoke</tag>
+<tag>staff</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:30:22.574954" elapsed="6.940972">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s1-t4" name="TC-NF05 Staff Pages Require Login" line="35">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:30:29.518894" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:30:29.604445" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:30:30.092943" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:30:30.092943" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:30:29.518894" elapsed="0.574049"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:30:30.092943" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:30:30.092943" elapsed="0.001004"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:30:29.516899" elapsed="0.577048"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:30:30.094944" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000016049E560F0&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:30:30.093947" elapsed="0.000997"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:30.094944" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:30.094944" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:30.094944" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:30.094944" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:30.094944" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:30.094944" elapsed="0.000000"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:30.095946" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:30.094944" elapsed="0.001002"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:30.094944" elapsed="0.001002"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:30:30.095946" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:30:33.954543" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-4.png"&gt;&lt;img src="selenium-screenshot-4.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:30:33.954543" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:30:30.095946" elapsed="3.859597">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:33.955543" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:30:30.093947" elapsed="3.861596">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:30:29.516899" elapsed="4.439637">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:30:33.956536" elapsed="2.299487"/>
+</kw>
+<doc>REQ-NF05, security</doc>
+<tag>REQ-NF05</tag>
+<tag>security</tag>
+<tag>smoke</tag>
+<tag>staff</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:30:29.515926" elapsed="6.741097">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s1-t5" name="TC-F26 Menu Item Price And Stock Rules Data Driven" line="43">
+<kw name="Start Staff Session" owner="keywords" type="SETUP">
+<kw name="Start Fresh Session" owner="keywords">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:30:36.260028" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:30:36.354848" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:30:36.855778" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:30:36.855778" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:30:36.259025" elapsed="0.596753"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:30:36.856787" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:30:36.855778" elapsed="0.001009"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:30:36.259025" elapsed="0.597762"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:30:36.857781" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000016049E576E0&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:30:36.857781" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:36.857781" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:36.857781" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:36.858782" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:36.858782" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:36.857781" elapsed="0.001001"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:36.857781" elapsed="0.001001"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:36.858782" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:36.858782" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:36.858782" elapsed="0.000000"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:30:36.859789" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:30:40.709470" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-5.png"&gt;&lt;img src="selenium-screenshot-5.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:30:40.711034" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:30:36.859789" elapsed="3.851245">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:40.711034" elapsed="0.001549"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:30:36.856787" elapsed="3.855796">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:30:36.259025" elapsed="4.453558">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Login As Staff" owner="keywords">
+<status status="NOT RUN" start="2026-12-06T00:30:40.712583" elapsed="0.000000"/>
+</kw>
+<status status="FAIL" start="2026-12-06T00:30:36.259025" elapsed="4.453558">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:30:40.712583" elapsed="2.333037"/>
+</kw>
+<doc>REQ-F11 with boundary values: stock 0, 999, 1000, -1; price 0.00, 0.01, 9999.99, 10000.00.</doc>
+<tag>boundary</tag>
+<tag>data-driven</tag>
+<tag>negative</tag>
+<tag>REQ-F11</tag>
+<tag>staff</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:30:36.258024" elapsed="6.787596">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<doc>UI tests for the staff pages (login, orders, menu and stock).</doc>
+<status status="FAIL" start="2026-12-06T00:30:05.043007" elapsed="38.003616"/>
+</suite>
+<suite id="s1-s2" name="Ui Student" source="C:\Users\HP - Ryzen 5 13th G\tqa-fp-canteen\tests\robot\ui_student.robot">
+<test id="s1-s2-t1" name="TC-F01 Menu Shows Name Price And Stock" line="10">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:30:43.059629" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:30:43.162401" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:30:43.646330" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:30:43.647337" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:30:43.059629" elapsed="0.587708"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:30:43.648342" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:30:43.647337" elapsed="0.001005"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:30:43.058630" elapsed="0.589712"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:30:43.649342" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000016049E79BB0&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:30:43.648342" elapsed="0.001000"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:43.649342" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:43.649342" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:43.649342" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:43.649342" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:43.649342" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:43.649342" elapsed="0.001000"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:43.650342" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:43.650342" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:43.650342" elapsed="0.000000"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:30:43.650342" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:30:47.075566" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-6.png"&gt;&lt;img src="selenium-screenshot-6.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:30:47.076486" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:30:43.650342" elapsed="3.429222">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:47.080581" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:30:43.648342" elapsed="3.432757">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:30:43.058630" elapsed="4.022980">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:30:47.086757" elapsed="2.650634"/>
+</kw>
+<doc>REQ-F01</doc>
+<tag>REQ-F01</tag>
+<tag>smoke</tag>
+<tag>student</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:30:43.057630" elapsed="6.679761">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s2-t2" name="TC-F02 Add In-Stock Item To Cart" line="18">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:30:49.741388" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:30:49.847636" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:30:50.526534" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:30:50.526534" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:30:49.740391" elapsed="0.786143"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:30:50.527532" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:30:50.527532" elapsed="0.001012"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:30:49.739384" elapsed="0.789160"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:30:50.531537" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000016049E57770&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:30:50.531537" elapsed="0.000993"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:50.532530" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:50.532530" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:50.533545" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:50.533545" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:50.532530" elapsed="0.001015"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:50.532530" elapsed="0.001015"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:50.533545" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:50.533545" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:50.533545" elapsed="0.000000"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:30:50.534541" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:30:54.415778" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-7.png"&gt;&lt;img src="selenium-screenshot-7.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:30:54.416773" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:30:50.534541" elapsed="3.883232">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:54.418776" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:30:50.529533" elapsed="3.889243">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:30:49.739384" elapsed="4.679392">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:30:54.419770" elapsed="2.344306"/>
+</kw>
+<doc>REQ-F02</doc>
+<tag>REQ-F02</tag>
+<tag>student</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:30:49.738389" elapsed="7.026703">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s2-t3" name="TC-F03 Cart Total For Several Items" line="26">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:30:56.767084" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:30:56.890982" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:30:57.559690" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:30:57.559690" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:30:56.767084" elapsed="0.793611"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:30:57.561701" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:30:57.560695" elapsed="0.001006"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:30:56.767084" elapsed="0.795610"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:30:57.569690" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000016049E78A10&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:30:57.567698" elapsed="0.001992"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:57.571699" elapsed="0.001007"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:57.573697" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:57.573697" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:57.574700" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:57.569690" elapsed="0.006003"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:57.569690" elapsed="0.006003"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:30:57.576702" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:30:57.575693" elapsed="0.001009"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:30:57.575693" elapsed="0.001009"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:30:57.578703" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:31:00.938654" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-8.png"&gt;&lt;img src="selenium-screenshot-8.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:31:00.939652" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:30:57.577695" elapsed="3.362959">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:00.940654" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:30:57.567698" elapsed="3.372956">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:30:56.766084" elapsed="4.174570">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:31:00.941650" elapsed="2.346359"/>
+</kw>
+<doc>REQ-F03</doc>
+<tag>REQ-F03</tag>
+<tag>student</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:30:56.766084" elapsed="6.521925">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s2-t4" name="TC-F05 Quantity Above Stock Is Rejected" line="33">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:31:03.291008" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:31:03.403194" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:31:04.104580" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:31:04.104580" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:31:03.291008" elapsed="0.813572"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:31:04.105597" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:31:04.104580" elapsed="0.002006"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:31:03.290005" elapsed="0.816581"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:31:04.107580" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001604A3343B0&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:31:04.107580" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:04.108582" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:04.108582" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:04.109587" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:04.109587" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:04.108582" elapsed="0.002004"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:04.108582" elapsed="0.002004"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:04.111587" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:04.111587" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:04.111587" elapsed="0.000000"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:31:04.112597" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:31:08.025707" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-9.png"&gt;&lt;img src="selenium-screenshot-9.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:31:08.026699" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:31:04.112597" elapsed="3.915107">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:08.027704" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:31:04.106586" elapsed="3.921118">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:31:03.290005" elapsed="4.737699">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:31:08.028697" elapsed="2.302483"/>
+</kw>
+<doc>REQ-F04, negative, just above the limit (Pancit Canton stock is 5)</doc>
+<tag>boundary</tag>
+<tag>negative</tag>
+<tag>REQ-F04</tag>
+<tag>student</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:31:03.289004" elapsed="7.043178">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s2-t5" name="TC-F06 Quantity Equal To Stock Is Accepted" line="40">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:31:10.334180" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:31:10.421183" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:31:11.035196" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:31:11.036202" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:31:10.334180" elapsed="0.702022"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:31:11.037201" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:31:11.036202" elapsed="0.000999"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:31:10.333186" elapsed="0.705013"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:31:11.039198" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001604A35B080&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:31:11.039198" elapsed="0.001001"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:11.040199" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:11.040199" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:11.040199" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:11.040199" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:11.040199" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:11.040199" elapsed="0.000000"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:11.041199" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:11.041199" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:11.041199" elapsed="0.000000"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:31:11.042202" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:31:14.926161" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-10.png"&gt;&lt;img src="selenium-screenshot-10.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:31:14.926161" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:31:11.041199" elapsed="3.886955">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:14.929159" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:31:11.038199" elapsed="3.890960">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:31:10.333186" elapsed="4.596973">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:31:14.930159" elapsed="2.503973"/>
+</kw>
+<doc>REQ-F04, boundary, at the limit</doc>
+<tag>boundary</tag>
+<tag>REQ-F04</tag>
+<tag>student</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:31:10.332182" elapsed="7.101950">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s2-t6" name="TC-F07 Sold-Out Item Cannot Be Added" line="46">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:31:17.437138" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:31:17.568330" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:31:18.183517" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:31:18.183517" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:31:17.437138" elapsed="0.746379"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:31:18.184521" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:31:18.183517" elapsed="0.001004"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:31:17.436140" elapsed="0.748381"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:31:18.186517" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001604A365AC0&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:31:18.185518" elapsed="0.000999"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:18.186517" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:18.186517" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:18.187520" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:18.187520" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:18.186517" elapsed="0.001003"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:18.186517" elapsed="0.001003"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:18.187520" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:18.187520" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:18.187520" elapsed="0.000000"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:31:18.188518" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:31:22.111115" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-11.png"&gt;&lt;img src="selenium-screenshot-11.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:31:22.111115" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:31:18.187520" elapsed="3.925598">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:22.113118" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:31:18.185518" elapsed="3.927600">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:31:17.436140" elapsed="4.676978">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:31:22.114113" elapsed="2.375312"/>
+</kw>
+<doc>REQ-F05</doc>
+<tag>REQ-F05</tag>
+<tag>student</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:31:17.435139" elapsed="7.054286">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s2-t7" name="TC-F08 Empty Cart Order Is Rejected" line="52">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:31:24.491429" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:31:24.579907" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:31:25.105337" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:31:25.106346" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:31:24.491429" elapsed="0.614917"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:31:25.107349" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:31:25.106346" elapsed="0.001003"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:31:24.491429" elapsed="0.615920"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:31:25.108339" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001604A384470&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:31:25.108339" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:25.109344" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:25.109344" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:25.109344" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:25.109344" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:25.108339" elapsed="0.001005"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:25.108339" elapsed="0.001005"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:25.109344" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:25.109344" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:25.109344" elapsed="0.000995"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:31:25.110339" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:31:29.149771" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-12.png"&gt;&lt;img src="selenium-screenshot-12.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:31:29.149771" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:31:25.110339" elapsed="4.040437">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:29.150776" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:31:25.107349" elapsed="4.043427">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:31:24.490426" elapsed="4.661348">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:31:29.151774" elapsed="2.338446"/>
+</kw>
+<doc>REQ-F06, negative</doc>
+<tag>negative</tag>
+<tag>REQ-F06</tag>
+<tag>student</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:31:24.490426" elapsed="6.999794">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s2-t8" name="TC-F10 Place A Valid Order" line="59">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:31:31.492191" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:31:31.576734" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:31:32.097857" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:31:32.098869" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:31:31.492191" elapsed="0.606678"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:31:32.099865" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:31:32.098869" elapsed="0.000996"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:31:31.491192" elapsed="0.608673"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:31:32.101868" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001604A386030&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:31:32.100871" elapsed="0.000997"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:32.101868" elapsed="0.000999"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:32.102867" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:32.102867" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:32.102867" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:32.101868" elapsed="0.000999"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:32.101868" elapsed="0.000999"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:32.102867" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:32.102867" elapsed="0.000995"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:32.102867" elapsed="0.000995"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:31:32.103862" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:31:35.831780" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-13.png"&gt;&lt;img src="selenium-screenshot-13.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:31:35.831780" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:31:32.103862" elapsed="3.729457">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:35.833319" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:31:32.100871" elapsed="3.732448">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:31:31.491192" elapsed="4.342127">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:31:35.833319" elapsed="2.320247"/>
+</kw>
+<doc>REQ-F07</doc>
+<tag>REQ-F07</tag>
+<tag>smoke</tag>
+<tag>student</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:31:31.491192" elapsed="6.662374">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s2-t9" name="TC-F11 Student Checks Order Status" line="68">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:31:38.160563" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:31:38.250570" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:31:38.803790" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:31:38.803790" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:31:38.160563" elapsed="0.643227"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:31:38.804804" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:31:38.803790" elapsed="0.001014"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:31:38.159566" elapsed="0.645238"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:31:38.805790" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001604A3675C0&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:31:38.804804" elapsed="0.000986"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:38.805790" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:38.806793" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:38.806793" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:38.806793" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:38.805790" elapsed="0.001003"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:38.805790" elapsed="0.001003"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:38.806793" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:38.806793" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:38.806793" elapsed="0.000000"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:31:38.807790" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:31:42.029785" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-14.png"&gt;&lt;img src="selenium-screenshot-14.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:31:42.029785" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:31:38.807790" elapsed="3.222992">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:42.030782" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:31:38.804804" elapsed="3.226975">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:31:38.155569" elapsed="3.876210">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:31:42.031779" elapsed="2.376141"/>
+</kw>
+<doc>REQ-F08</doc>
+<tag>REQ-F08</tag>
+<tag>student</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:31:38.154574" elapsed="6.253346">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s2-t10" name="TC-F12 Unknown Order Number Shows Not Found" line="75">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:31:44.410925" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:31:44.498927" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:31:45.051311" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:31:45.051311" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:31:44.409927" elapsed="0.641384"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:31:45.052310" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:31:45.052310" elapsed="0.001009"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:31:44.409927" elapsed="0.643392"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:31:45.056310" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001604A367A10&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:31:45.056310" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:45.057310" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:45.057310" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:45.057310" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:45.057310" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:45.056310" elapsed="0.001000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:45.056310" elapsed="0.001000"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:45.058312" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:45.057310" elapsed="0.001002"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:45.057310" elapsed="0.001002"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:31:45.059365" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:31:47.736164" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-15.png"&gt;&lt;img src="selenium-screenshot-15.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:31:47.736164" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:31:45.058312" elapsed="2.678850">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:47.738159" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:31:45.055308" elapsed="2.682851">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:31:44.409927" elapsed="3.328232">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:31:47.739161" elapsed="2.474083"/>
+</kw>
+<doc>REQ-F08, negative</doc>
+<tag>negative</tag>
+<tag>REQ-F08</tag>
+<tag>student</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:31:44.408928" elapsed="5.804316">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<test id="s1-s2-t11" name="TC-F25 Quantity Rules Data Driven" line="82">
+<kw name="Start Fresh Session" owner="keywords" type="SETUP">
+<kw name="Reset Database" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-06T00:31:50.215248" level="INFO">Starting process:
+python app/seed.py</msg>
+<msg time="2026-12-06T00:31:50.318390" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-06T00:31:50.856607" level="INFO">Process completed.</msg>
+<msg time="2026-12-06T00:31:50.856607" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON}</arg>
+<arg>app/seed.py</arg>
+<arg>cwd=${EXECDIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-06T00:31:50.215248" elapsed="0.641359"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-06T00:31:50.857614" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<arg>seed.py failed: ${result.stderr}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-06T00:31:50.856607" elapsed="0.001007"/>
+</kw>
+<doc>Reload the sample data so every test starts from the same state.</doc>
+<status status="PASS" start="2026-12-06T00:31:50.215248" elapsed="0.642366"/>
+</kw>
+<kw name="Open Canteen" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-06T00:31:50.859611" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001604A337710&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-06T00:31:50.858608" elapsed="0.001003"/>
+</kw>
+<if>
+<branch type="IF" condition="${HEADLESS}">
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:50.860612" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:50.860612" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:50.860612" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:50.860612" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:50.859611" elapsed="0.001001"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:50.859611" elapsed="0.001001"/>
+</if>
+<if>
+<branch type="IF" condition="'${CHROME_BINARY}' != ''">
+<kw name="Evaluate" owner="BuiltIn">
+<arg>setattr($options, 'binary_location', $CHROME_BINARY)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:50.860612" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T00:31:50.860612" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-06T00:31:50.860612" elapsed="0.000000"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T00:31:50.862615" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<msg time="2026-12-06T00:31:54.625543" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-16.png"&gt;&lt;img src="selenium-screenshot-16.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T00:31:54.625543" level="FAIL">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="FAIL" start="2026-12-06T00:31:50.861615" elapsed="3.764934">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="NOT RUN" start="2026-12-06T00:31:54.626549" elapsed="0.000000"/>
+</kw>
+<doc>Open the browser on the student home page.</doc>
+<status status="FAIL" start="2026-12-06T00:31:50.858608" elapsed="3.767941">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<status status="FAIL" start="2026-12-06T00:31:50.215248" elapsed="4.411301">WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-06T00:31:54.627543" elapsed="2.299394"/>
+</kw>
+<doc>REQ-F02, REQ-F04 with boundary values 0, 1, 20, 21 and text.</doc>
+<tag>boundary</tag>
+<tag>data-driven</tag>
+<tag>negative</tag>
+<tag>REQ-F02</tag>
+<tag>student</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-12-06T00:31:50.214245" elapsed="6.713690">Setup failed:
+WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.108)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff739252c85]
+	(No symbol) [0x7ff739154b20]
+	(No symbol) [0x7ff738fc4313]
+	(No symbol) [0x7ff73979a1ec]
+	(No symbol) [0x7ff738fb9709]
+	(No symbol) [0x7ff7395185ca]
+	(No symbol) [0x7ff7395179b7]
+	(No symbol) [0x7ff739517a7b]
+	(No symbol) [0x7ff738fb6e1d]
+	(No symbol) [0x7ff738fb7d42]
+	(No symbol) [0x7ff738fc57d0]
+	(No symbol) [0x7ff738ff9474]
+	(No symbol) [0x7ff738fef68a]
+	(No symbol) [0x7ff738ff8551]
+	(No symbol) [0x7ff738fdd3f1]
+	(No symbol) [0x7ff738fde723]
+	(No symbol) [0x7ff7396b6cdf]
+	(No symbol) [0x7ff7396d83b8]
+	(No symbol) [0x7ff7396cca88]
+	(No symbol) [0x7ff73937aede]
+	(No symbol) [0x7ff739164003]
+	(No symbol) [0x7ff73915ebd4]
+	(No symbol) [0x7ff73915ed64]
+	(No symbol) [0x7ff73914796c]
+	(No symbol) [0x7ffbfb6adda7]
+	(No symbol) [0x7ffbfd299c5c]
+</status>
+</test>
+<doc>UI tests for the student pages (menu, cart, pre-order, order status).
+Run from the project folder with the app running on http://127.0.0.1:5000.</doc>
+<status status="FAIL" start="2026-12-06T00:30:43.047626" elapsed="73.881315"/>
+</suite>
+<status status="FAIL" start="2026-12-06T00:30:04.982015" elapsed="111.947923"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="16" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="4" skip="0">boundary</stat>
+<stat pass="0" fail="2" skip="0">data-driven</stat>
+<stat pass="0" fail="7" skip="0">negative</stat>
+<stat pass="0" fail="1" skip="0">REQ-F01</stat>
+<stat pass="0" fail="2" skip="0">REQ-F02</stat>
+<stat pass="0" fail="1" skip="0">REQ-F03</stat>
+<stat pass="0" fail="2" skip="0">REQ-F04</stat>
+<stat pass="0" fail="1" skip="0">REQ-F05</stat>
+<stat pass="0" fail="1" skip="0">REQ-F06</stat>
+<stat pass="0" fail="1" skip="0">REQ-F07</stat>
+<stat pass="0" fail="2" skip="0">REQ-F08</stat>
+<stat pass="0" fail="2" skip="0">REQ-F10</stat>
+<stat pass="0" fail="1" skip="0">REQ-F11</stat>
+<stat pass="0" fail="2" skip="0">REQ-NF05</stat>
+<stat pass="0" fail="1" skip="0">security</stat>
+<stat pass="0" fail="4" skip="0">smoke</stat>
+<stat pass="0" fail="5" skip="0">staff</stat>
+<stat pass="0" fail="11" skip="0">student</stat>
+<stat pass="0" fail="16" skip="0">ui</stat>
+</tag>
+<suite>
+<stat name="Robot" id="s1" pass="0" fail="16" skip="0">Robot</stat>
+<stat name="Ui Staff" id="s1-s1" pass="0" fail="5" skip="0">Robot.Ui Staff</stat>
+<stat name="Ui Student" id="s1-s2" pass="0" fail="11" skip="0">Robot.Ui Student</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-12-06T00:30:05.721488" level="ERROR">Error in file 'C:\Users\HP - Ryzen 5 13th G\tqa-fp-canteen\tests\robot\secrets.robot' on line 6: Setting variable 'STAFF_USERNAME' failed: Invalid variable name 'STAFF_USERNAME'.</msg>
+<msg time="2026-12-06T00:30:05.721488" level="ERROR">Error in file 'C:\Users\HP - Ryzen 5 13th G\tqa-fp-canteen\tests\robot\secrets.robot' on line 7: Setting variable 'STAFF_PASSWORD' failed: Invalid variable name 'STAFF_PASSWORD'.</msg>
+<msg time="2026-12-06T00:30:05.721488" level="ERROR">Error in file 'C:\Users\HP - Ryzen 5 13th G\tqa-fp-canteen\tests\robot\secrets.robot' on line 8: Setting variable 'WRONG_PASSWORD' failed: Invalid variable name 'WRONG_PASSWORD'.</msg>
+<msg time="2026-12-06T00:30:43.054620" level="ERROR">Error in file 'C:\Users\HP - Ryzen 5 13th G\tqa-fp-canteen\tests\robot\secrets.robot' on line 6: Setting variable 'STAFF_USERNAME' failed: Invalid variable name 'STAFF_USERNAME'.</msg>
+<msg time="2026-12-06T00:30:43.054620" level="ERROR">Error in file 'C:\Users\HP - Ryzen 5 13th G\tqa-fp-canteen\tests\robot\secrets.robot' on line 7: Setting variable 'STAFF_PASSWORD' failed: Invalid variable name 'STAFF_PASSWORD'.</msg>
+<msg time="2026-12-06T00:30:43.055623" level="ERROR">Error in file 'C:\Users\HP - Ryzen 5 13th G\tqa-fp-canteen\tests\robot\secrets.robot' on line 8: Setting variable 'WRONG_PASSWORD' failed: Invalid variable name 'WRONG_PASSWORD'.</msg>
+</errors>
+</robot>
