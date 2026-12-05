@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/sales?date=2026-13-45"
+method: GET
+queryParams:
+  date: 2026-13-45
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 400", function () { pm.response.to.have.status(400); });
+      pm.test("Error message is Please select a valid date.", function () { pm.expect(pm.response.json().error).to.eql("Please select a valid date."); });
+    language: text/javascript
+order: 10000

@@ -1,0 +1,30 @@
+$kind: http-request
+description: Saves the new order number in the environment variable orderId for the next requests. The response time check also covers TC-NF03 (confirmation within 2 seconds).
+url: "{{baseUrl}}/api/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "student_name": "Juan Dela Cruz",
+      "items": [
+        {
+          "item_id": 1,
+          "quantity": 2
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 201", function () { pm.response.to.have.status(201); });
+      pm.test("Response time is under 2000 ms", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });
+      const order = pm.response.json();
+      pm.test("Body has an order_id", function () { pm.expect(order.order_id).to.be.a("number"); });
+      pm.test("Status is pending", function () { pm.expect(order.status).to.eql("pending"); });
+      pm.test("Total is 110 for 2 x Chicken Adobo", function () { pm.expect(order.total).to.eql(110); });
+      pm.environment.set("orderId", order.order_id);
+    language: text/javascript
+order: 2000

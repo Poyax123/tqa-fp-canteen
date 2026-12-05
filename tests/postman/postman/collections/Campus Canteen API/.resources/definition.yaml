@@ -1,0 +1,2 @@
+$kind: collection
+description: "API tests for the Campus Canteen app. Before each run: python app/seed.py and start the app (python app/app.py). Use the environment Campus Canteen Local and set staffPassword locally."

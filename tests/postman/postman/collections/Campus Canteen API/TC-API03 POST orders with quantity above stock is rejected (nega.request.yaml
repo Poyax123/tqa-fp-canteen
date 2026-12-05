@@ -1,0 +1,28 @@
+$kind: http-request
+name: TC-API03 POST orders with quantity above stock is rejected (negative)
+url: "{{baseUrl}}/api/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "student_name": "Juan Dela Cruz",
+      "items": [
+        {
+          "item_id": 2,
+          "quantity": 6
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 400", function () { pm.response.to.have.status(400); });
+      pm.test("Response time is under 2000 ms", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });
+      const err = pm.response.json();
+      pm.test("Error message is Only 5 left", function () { pm.expect(err.error).to.eql("Only 5 left"); });
+      pm.test("No order_id is returned", function () { pm.expect(err).to.not.have.property("order_id"); });
+    language: text/javascript
+order: 3000

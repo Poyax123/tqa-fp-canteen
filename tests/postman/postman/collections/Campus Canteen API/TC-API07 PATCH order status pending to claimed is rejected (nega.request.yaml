@@ -1,0 +1,20 @@
+$kind: http-request
+name: TC-API07 PATCH order status pending to claimed is rejected (negative)
+url: "{{baseUrl}}/api/orders/103/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "claimed"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 400", function () { pm.response.to.have.status(400); });
+      pm.test("Response time is under 2000 ms", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });
+      pm.test("Error message says the status change is invalid", function () { pm.expect(pm.response.json().error).to.include("Invalid status change"); });
+    language: text/javascript
+order: 8000

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/orders/{{orderId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () { pm.response.to.have.status(200); });
+      pm.test("Response time is under 2000 ms", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });
+      const o = pm.response.json();
+      pm.test("order_id matches the one created", function () { pm.expect(String(o.order_id)).to.eql(String(pm.environment.get("orderId"))); });
+      pm.test("Status is pending", function () { pm.expect(o.status).to.eql("pending"); });
+      pm.test("Items include 2 x Chicken Adobo", function () { pm.expect(o.items[0].name).to.eql("Chicken Adobo"); pm.expect(o.items[0].quantity).to.eql(2); });
+    language: text/javascript
+order: 4000
