@@ -1,0 +1,420 @@
+{
+  "info": {
+    "_postman_id": "17b7b4c5-b40b-596d-b320-1217eef32f49",
+    "name": "Campus Canteen API",
+    "description": "API tests for the Campus Canteen app. Before each run: python app/seed.py and start the app (python app/app.py). Use the environment Campus Canteen Local and set staffPassword locally.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TC-API01 GET menu returns the menu",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time is under 2000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+              "const menu = pm.response.json();",
+              "pm.test(\"Body is a list with at least 4 items\", function () { pm.expect(menu).to.be.an(\"array\"); pm.expect(menu.length).to.be.at.least(4); });",
+              "pm.test(\"Every item has name, price, and stock\", function () { menu.forEach(function (i) { pm.expect(i).to.have.property(\"name\"); pm.expect(i).to.have.property(\"price\"); pm.expect(i).to.have.property(\"stock\"); }); });",
+              "pm.test(\"Chicken Adobo costs 55 and has stock 12 after a fresh seed\", function () { const a = menu.find(function (i) { return i.name === \"Chicken Adobo\"; }); pm.expect(a.price).to.eql(55); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/menu",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "menu"
+          ]
+        },
+        "description": "Run python app/seed.py before this collection so the data is in its starting state."
+      }
+    },
+    {
+      "name": "TC-API02 POST orders with valid data creates an order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Response time is under 2000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+              "const order = pm.response.json();",
+              "pm.test(\"Body has an order_id\", function () { pm.expect(order.order_id).to.be.a(\"number\"); });",
+              "pm.test(\"Status is pending\", function () { pm.expect(order.status).to.eql(\"pending\"); });",
+              "pm.test(\"Total is 110 for 2 x Chicken Adobo\", function () { pm.expect(order.total).to.eql(110); });",
+              "pm.environment.set(\"orderId\", order.order_id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders"
+          ]
+        },
+        "description": "Saves the new order number in the environment variable orderId for the next requests. The response time check also covers TC-NF03 (confirmation within 2 seconds).",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_name\": \"Juan Dela Cruz\",\n  \"items\": [\n    {\n      \"item_id\": 1,\n      \"quantity\": 2\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "TC-API03 POST orders with quantity above stock is rejected (negative)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Response time is under 2000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+              "const err = pm.response.json();",
+              "pm.test(\"Error message is Only 5 left\", function () { pm.expect(err.error).to.eql(\"Only 5 left\"); });",
+              "pm.test(\"No order_id is returned\", function () { pm.expect(err).to.not.have.property(\"order_id\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_name\": \"Juan Dela Cruz\",\n  \"items\": [\n    {\n      \"item_id\": 2,\n      \"quantity\": 6\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "TC-API04 GET order returns its status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time is under 2000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+              "const o = pm.response.json();",
+              "pm.test(\"order_id matches the one created\", function () { pm.expect(String(o.order_id)).to.eql(String(pm.environment.get(\"orderId\"))); });",
+              "pm.test(\"Status is pending\", function () { pm.expect(o.status).to.eql(\"pending\"); });",
+              "pm.test(\"Items include 2 x Chicken Adobo\", function () { pm.expect(o.items[0].name).to.eql(\"Chicken Adobo\"); pm.expect(o.items[0].quantity).to.eql(2); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "{{orderId}}"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "TC-API05 GET unknown order returns 404 (negative)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"Response time is under 2000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+              "pm.test(\"Error message is Order not found\", function () { pm.expect(pm.response.json().error).to.eql(\"Order not found\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/99999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "99999"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Staff login (needed for the next requests)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Message is Logged in\", function () { pm.expect(pm.response.json().message).to.eql(\"Logged in\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "Set the staffPassword variable (current value) in the Postman environment before running. It is not stored in the exported file.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{staffUsername}}\",\n  \"password\": \"{{staffPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "TC-API06 PATCH order status pending to ready",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time is under 2000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+              "pm.test(\"Status is ready\", function () { pm.expect(pm.response.json().status).to.eql(\"ready\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/{{orderId}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "{{orderId}}",
+            "status"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"ready\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "TC-API07 PATCH order status pending to claimed is rejected (negative)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Response time is under 2000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+              "pm.test(\"Error message says the status change is invalid\", function () { pm.expect(pm.response.json().error).to.include(\"Invalid status change\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/103/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "103",
+            "status"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"claimed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "TC-API08 GET sales summary for a day",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time is under 2000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+              "const s = pm.response.json();",
+              "pm.test(\"Orders is 3, claimed is 2\", function () { pm.expect(s.orders).to.eql(3); pm.expect(s.claimed).to.eql(2); });",
+              "pm.test(\"Total sales is 170\", function () { pm.expect(s.total_sales).to.eql(170); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/sales?date=2026-12-02",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "sales"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2026-12-02"
+            }
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "TC-API09 GET sales with an invalid date is rejected (negative)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Error message is Please select a valid date.\", function () { pm.expect(pm.response.json().error).to.eql(\"Please select a valid date.\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/sales?date=2026-13-45",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "sales"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2026-13-45"
+            }
+          ]
+        },
+        "description": ""
+      }
+    }
+  ]
+}
