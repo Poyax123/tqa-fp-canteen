@@ -63,3 +63,15 @@ TC-F29 Duplicate Menu Item Name With Different Capitals Is Rejected
     Go To    ${BASE_URL}
     ${count}=    Get Element Count    xpath=//table[@id='menu-table']//td[@class='item-name'][translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='chicken adobo']
     Should Be Equal As Integers    ${count}    1
+
+TC-F30 Login Is Blocked After Five Wrong Passwords
+    [Documentation]    Confirmation test for defect #9. A throw-away username is used so staff01 is not blocked for the other tests.
+    [Tags]    REQ-NF05    negative    security    defect-9    regression
+    ${suffix}=    Evaluate    random.randint(1000, 9999)    modules=random
+    ${user}=    Set Variable    locktest${suffix}
+    FOR    ${attempt}    IN RANGE    5
+        Login As    ${user}    ${WRONG_PASSWORD}
+        Message Should Be    Invalid username or password.
+    END
+    Login As    ${user}    ${WRONG_PASSWORD}
+    Element Should Contain    id=message    Too many failed attempts. Try again in

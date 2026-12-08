@@ -1,5 +1,8 @@
 """Pure business rules (no database, no Flask). These are covered by tests/unit."""
+import math
 import re
+import threading
+import time
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 
@@ -113,3 +116,48 @@ def parse_date(text):
     except ValueError:
         return None, "Please select a valid date."
     return s, None
+
+
+class LoginThrottle:
+    """Blocks a login for a short time after too many wrong passwords.
+
+    After max_failures wrong attempts within window_seconds, the key (for example the
+    computer address plus the username) is blocked for lock_seconds. A correct login clears
+    the count. The clock can be replaced in tests.
+    """
+
+    def __init__(self, max_failures=5, window_seconds=300, lock_seconds=60, clock=None):
+        self.max_failures = max_failures
+        self.window = window_seconds
+        self.lock_seconds = lock_seconds
+        self.clock = clock or time.monotonic
+        self._failures = {}
+        self._locked_until = {}
+        self._mutex = threading.Lock()
+
+    def seconds_locked(self, key):
+        """Return how many seconds the key is still blocked (0 when it is not blocked)."""
+        with self._mutex:
+            until = self._locked_until.get(key)
+            if until is None:
+                return 0
+            remaining = until - self.clock()
+            if remaining <= 0:
+                self._locked_until.pop(key, None)
+                self._failures.pop(key, None)
+                return 0
+            return math.ceil(remaining)
+
+    def record_failure(self, key):
+        now = self.clock()
+        with self._mutex:
+            recent = [t for t in self._failures.get(key, []) if now - t < self.window]
+            recent.append(now)
+            self._failures[key] = recent
+            if len(recent) >= self.max_failures:
+                self._locked_until[key] = now + self.lock_seconds
+
+    def reset(self, key):
+        with self._mutex:
+            self._failures.pop(key, None)
+            self._locked_until.pop(key, None)

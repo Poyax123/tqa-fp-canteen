@@ -12,6 +12,17 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-change-me")
 app.jinja_env.filters["money"] = logic.format_money
 
+login_throttle = logic.LoginThrottle()
+
+
+def throttle_key(username):
+    return (request.remote_addr, str(username).strip().lower())
+
+
+def locked_message(seconds):
+    return f"Too many failed attempts. Try again in {seconds} seconds."
+
+
 INVALID_STATUS_MSG = "Invalid status change. An order must go pending > ready > claimed."
 
 
@@ -225,11 +236,18 @@ def staff_required(view):
 @app.route("/staff/login", methods=["GET", "POST"])
 def staff_login():
     if request.method == "POST":
-        row = get_db().execute("SELECT * FROM staff_users WHERE username = ?",
-                               (request.form.get("username", "").strip(),)).fetchone()
+        username = request.form.get("username", "").strip()
+        key = throttle_key(username)
+        wait = login_throttle.seconds_locked(key)
+        if wait:
+            flash(locked_message(wait), "error")
+            return render_template("staff_login.html")
+        row = get_db().execute("SELECT * FROM staff_users WHERE username = ?", (username,)).fetchone()
         if row and check_password_hash(row["password_hash"], request.form.get("password", "")):
+            login_throttle.reset(key)
             session["staff"] = row["username"]
             return redirect(url_for("staff_orders"))
+        login_throttle.record_failure(key)
         flash("Invalid username or password.", "error")
     return render_template("staff_login.html")
 
@@ -337,10 +355,17 @@ def api_staff_required(view):
 @app.post("/api/login")
 def api_login():
     data = request.get_json(silent=True) or {}
-    row = get_db().execute("SELECT * FROM staff_users WHERE username = ?", (str(data.get("username", "")),)).fetchone()
+    username = str(data.get("username", "")).strip()
+    key = throttle_key(username)
+    wait = login_throttle.seconds_locked(key)
+    if wait:
+        return jsonify(error=locked_message(wait)), 429
+    row = get_db().execute("SELECT * FROM staff_users WHERE username = ?", (username,)).fetchone()
     if row and check_password_hash(row["password_hash"], str(data.get("password", ""))):
+        login_throttle.reset(key)
         session["staff"] = row["username"]
         return jsonify(message="Logged in")
+    login_throttle.record_failure(key)
     return jsonify(error="Invalid username or password."), 401
 
 

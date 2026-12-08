@@ -137,3 +137,66 @@ def test_extra_spaces_do_not_make_a_new_name():
 
 def test_different_names_stay_different():
     assert logic.normalize_name("Iced Tea") != logic.normalize_name("Iced Coffee")
+
+
+# ---- login lockout after wrong passwords (defect #9) ----
+class FakeClock:
+    def __init__(self):
+        self.now = 1000.0
+
+    def __call__(self):
+        return self.now
+
+
+def make_throttle(clock):
+    return logic.LoginThrottle(max_failures=5, window_seconds=300, lock_seconds=60, clock=clock)
+
+
+def test_four_wrong_passwords_do_not_lock():
+    clock = FakeClock(); t = make_throttle(clock)
+    for _ in range(4):
+        t.record_failure(("pc", "staff01"))
+    assert t.seconds_locked(("pc", "staff01")) == 0
+
+
+def test_fifth_wrong_password_locks_for_60_seconds():
+    clock = FakeClock(); t = make_throttle(clock)
+    for _ in range(5):
+        t.record_failure(("pc", "staff01"))
+    assert t.seconds_locked(("pc", "staff01")) == 60
+
+
+def test_lock_counts_down_and_then_ends():
+    clock = FakeClock(); t = make_throttle(clock)
+    for _ in range(5):
+        t.record_failure(("pc", "staff01"))
+    clock.now += 20
+    assert t.seconds_locked(("pc", "staff01")) == 40
+    clock.now += 41
+    assert t.seconds_locked(("pc", "staff01")) == 0
+
+
+def test_correct_login_clears_the_failures():
+    clock = FakeClock(); t = make_throttle(clock)
+    for _ in range(4):
+        t.record_failure(("pc", "staff01"))
+    t.reset(("pc", "staff01"))
+    t.record_failure(("pc", "staff01"))
+    assert t.seconds_locked(("pc", "staff01")) == 0
+
+
+def test_old_failures_outside_the_window_do_not_count():
+    clock = FakeClock(); t = make_throttle(clock)
+    for _ in range(4):
+        t.record_failure(("pc", "staff01"))
+    clock.now += 301
+    t.record_failure(("pc", "staff01"))
+    assert t.seconds_locked(("pc", "staff01")) == 0
+
+
+def test_other_users_are_not_blocked():
+    clock = FakeClock(); t = make_throttle(clock)
+    for _ in range(5):
+        t.record_failure(("pc", "locktest"))
+    assert t.seconds_locked(("pc", "locktest")) == 60
+    assert t.seconds_locked(("pc", "staff01")) == 0
