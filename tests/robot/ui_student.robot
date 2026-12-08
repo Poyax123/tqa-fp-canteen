@@ -98,3 +98,9 @@ TC-F27 Remove From Cart With A Non-Numeric Item Id Does Not Crash
     Should Be Equal As Integers    ${status}    200
     Go To    ${BASE_URL}
     Cart Total Should Be    55.00
+
+TC-F28 Track Order With A Superscript Digit Shows Not Found
+    [Documentation]    Confirmation test for defect #7. Before the fix the page showed Internal Server Error.
+    [Tags]    REQ-F08    negative    defect-7    regression
+    Go To    ${BASE_URL}/?order_no=%C2%B2
+    Element Text Should Be    id=track-message    Order not found

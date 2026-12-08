@@ -113,3 +113,14 @@ def test_parse_id_accepts_plain_digits(text, expected):
 @pytest.mark.parametrize("text", ["abc", "", "   ", None, "-1", "1.5", "1e3", "12 34", "1234567890"])
 def test_parse_id_rejects_non_numbers_and_too_long(text):
     assert logic.parse_id(text) is None
+
+
+# ---- order numbers typed in "Track your order" (defect #7) ----
+@pytest.mark.parametrize("text", ["\u00b2", "\u0663", "\uff11", "9" * 40, "\u00bd"])
+def test_order_number_with_special_digits_or_too_long_is_rejected(text):
+    # superscript two, Arabic-Indic three, full-width one, a 40-digit number, one half
+    assert logic.parse_id(text) is None
+
+
+def test_order_number_101_is_accepted():
+    assert logic.parse_id("101") == 101

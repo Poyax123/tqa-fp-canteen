@@ -132,11 +132,11 @@ def index():
     track = None
     order_no = request.args.get("order_no")
     if order_no is not None:
-        if order_no.strip().isdigit() and len(order_no.strip()) < 10:
-            row = conn.execute("SELECT status FROM orders WHERE order_id = ?", (int(order_no),)).fetchone()
-            track = {"status": row["status"]} if row else {"error": "Order not found"}
-        else:
-            track = {"error": "Order not found"}
+        order_id = logic.parse_id(order_no)
+        row = None
+        if order_id is not None:
+            row = conn.execute("SELECT status FROM orders WHERE order_id = ?", (order_id,)).fetchone()
+        track = {"status": row["status"]} if row else {"error": "Order not found"}
     return render_template("index.html", items=items, lines=lines, total=total, track=track,
                            order_no=order_no or "", placed=session.pop("placed_order", None))
 
