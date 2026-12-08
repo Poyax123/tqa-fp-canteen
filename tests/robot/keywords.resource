@@ -104,3 +104,10 @@ Add Item To Cart Should Show
     Go To    ${BASE_URL}
     Add To Cart    ${item_id}    ${quantity}
     Message Should Be    ${expected_message}
+
+Post Form And Get Status
+    [Documentation]    Send a form POST from the browser (like a hand-made request) and return the final HTTP status.
+    [Arguments]    ${path}    ${body}
+    ${status}=    Execute Async Javascript
+    ...    var done = arguments[arguments.length - 1]; fetch('${path}', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: '${body}'}).then(function (r) { done(r.status); }).catch(function () { done(-1); });
+    RETURN    ${status}

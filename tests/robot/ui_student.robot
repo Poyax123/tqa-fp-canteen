@@ -89,3 +89,12 @@ TC-F25 Quantity Rules Data Driven
     4    0      Quantity must be a whole number from 1 to 20.
     8    21     Quantity must be a whole number from 1 to 20.
     8    abc    Quantity must be a whole number from 1 to 20.
+
+TC-F27 Remove From Cart With A Non-Numeric Item Id Does Not Crash
+    [Documentation]    Confirmation test for defect #6. Before the fix the server answered HTTP 500.
+    [Tags]    REQ-F02    negative    defect-6    regression
+    Add To Cart    1    1
+    ${status}=    Post Form And Get Status    /cart/remove    item_id=abc
+    Should Be Equal As Integers    ${status}    200
+    Go To    ${BASE_URL}
+    Cart Total Should Be    55.00

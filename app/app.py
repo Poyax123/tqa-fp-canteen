@@ -148,7 +148,8 @@ def cart_add():
     if err:
         flash(err, "error")
         return redirect(url_for("index"))
-    item = conn.execute("SELECT * FROM menu_items WHERE item_id = ?", (request.form.get("item_id", ""),)).fetchone()
+    item_id = logic.parse_id(request.form.get("item_id"))
+    item = conn.execute("SELECT * FROM menu_items WHERE item_id = ?", (item_id,)).fetchone() if item_id is not None else None
     if item is None:
         flash("Item not found", "error")
         return redirect(url_for("index"))
@@ -170,7 +171,8 @@ def cart_add():
 def cart_update():
     conn = get_db()
     qty, err = logic.parse_quantity(request.form.get("quantity", ""))
-    item = conn.execute("SELECT * FROM menu_items WHERE item_id = ?", (request.form.get("item_id", ""),)).fetchone()
+    item_id = logic.parse_id(request.form.get("item_id"))
+    item = conn.execute("SELECT * FROM menu_items WHERE item_id = ?", (item_id,)).fetchone() if item_id is not None else None
     cart = get_cart()
     if err:
         flash(err, "error")
@@ -189,7 +191,9 @@ def cart_update():
 @app.post("/cart/remove")
 def cart_remove():
     cart = get_cart()
-    cart.pop(int(request.form.get("item_id", 0) or 0), None)
+    item_id = logic.parse_id(request.form.get("item_id"))
+    if item_id is not None:
+        cart.pop(item_id, None)
     save_cart(cart)
     return redirect(url_for("index"))
 

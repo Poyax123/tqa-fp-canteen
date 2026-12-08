@@ -102,3 +102,14 @@ def test_valid_date():
 def test_invalid_date(text):
     value, error = logic.parse_date(text)
     assert value is None and error == "Please select a valid date."
+
+
+# ---- ids from forms and the address bar (defect #6) ----
+@pytest.mark.parametrize("text,expected", [("1", 1), ("104", 104), (" 7 ", 7), ("000012", 12), ("999999999", 999999999)])
+def test_parse_id_accepts_plain_digits(text, expected):
+    assert logic.parse_id(text) == expected
+
+
+@pytest.mark.parametrize("text", ["abc", "", "   ", None, "-1", "1.5", "1e3", "12 34", "1234567890"])
+def test_parse_id_rejects_non_numbers_and_too_long(text):
+    assert logic.parse_id(text) is None

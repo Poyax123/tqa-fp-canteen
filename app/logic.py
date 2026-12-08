@@ -46,6 +46,18 @@ def parse_stock(text):
     return n, None
 
 
+def parse_id(text):
+    """Return an int for an id made only of the digits 0-9 (1 to 9 digits), else None.
+
+    Used for item ids and order numbers that arrive from a form or the address bar.
+    Characters such as the superscript 2 or Arabic-Indic digits are rejected on purpose.
+    """
+    s = "" if text is None else str(text).strip()
+    if not re.fullmatch(r"[0-9]{1,9}", s):
+        return None
+    return int(s)
+
+
 def parse_quantity(value):
     """Return (qty, error). Quantity must be a whole number from 1 to 20."""
     err = "Quantity must be a whole number from 1 to 20."
