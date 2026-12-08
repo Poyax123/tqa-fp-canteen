@@ -19,6 +19,11 @@ def validate_name(text):
     return name, None
 
 
+def normalize_name(text):
+    """Key used to compare menu item names: extra spaces and capital letters do not matter."""
+    return " ".join(str(text).split()).casefold()
+
+
 def parse_price(text):
     """Return (cents, error). Price must be greater than 0, at most 9999.99, max 2 decimals."""
     err = "Price must be greater than 0 and at most 9999.99, with up to 2 decimal places."

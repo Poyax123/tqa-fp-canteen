@@ -277,8 +277,10 @@ def staff_menu_add():
     price, e2 = logic.parse_price(request.form.get("price", ""))
     stock, e3 = logic.parse_stock(request.form.get("stock", ""))
     err = e1 or e2 or e3
-    if not err and conn.execute("SELECT 1 FROM menu_items WHERE name = ?", (name,)).fetchone():
-        err = "An item with this name already exists."
+    if not err:
+        taken = {logic.normalize_name(r["name"]) for r in conn.execute("SELECT name FROM menu_items")}
+        if logic.normalize_name(name) in taken:
+            err = "An item with this name already exists."
     if err:
         flash(err, "error")
     else:

@@ -54,3 +54,12 @@ TC-F26 Menu Item Price And Stock Rules Data Driven
     Price 0.01 Item    0.01       10      Saved Price 0.01 Item.
     Price Max Item     9999.99    10      Saved Price Max Item.
     Price Over Item    10000.00   10      Price must be greater than 0 and at most 9999.99, with up to 2 decimal places.
+
+TC-F29 Duplicate Menu Item Name With Different Capitals Is Rejected
+    [Documentation]    Confirmation test for defect #8. Before the fix chicken adobo was saved as a second item.
+    [Tags]    REQ-F11    negative    defect-8    regression
+    [Setup]    Start Staff Session
+    Add Menu Item Should Show    chicken adobo    10    5    An item with this name already exists.
+    Go To    ${BASE_URL}
+    ${count}=    Get Element Count    xpath=//table[@id='menu-table']//td[@class='item-name'][translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')='chicken adobo']
+    Should Be Equal As Integers    ${count}    1

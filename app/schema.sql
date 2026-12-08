@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS menu_items (
     item_id     INTEGER PRIMARY KEY AUTOINCREMENT,
-    name        TEXT NOT NULL UNIQUE CHECK (length(name) BETWEEN 1 AND 50),
+    name        TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK (length(name) BETWEEN 1 AND 50),
     price_cents INTEGER NOT NULL CHECK (price_cents > 0 AND price_cents <= 999999),
     stock       INTEGER NOT NULL CHECK (stock BETWEEN 0 AND 999)
 );

@@ -124,3 +124,16 @@ def test_order_number_with_special_digits_or_too_long_is_rejected(text):
 
 def test_order_number_101_is_accepted():
     assert logic.parse_id("101") == 101
+
+
+# ---- menu item names that look the same (defect #8) ----
+def test_names_that_differ_only_by_capitals_are_the_same_item():
+    assert logic.normalize_name("chicken adobo") == logic.normalize_name("Chicken Adobo")
+
+
+def test_extra_spaces_do_not_make_a_new_name():
+    assert logic.normalize_name("  Chicken    Adobo ") == logic.normalize_name("Chicken Adobo")
+
+
+def test_different_names_stay_different():
+    assert logic.normalize_name("Iced Tea") != logic.normalize_name("Iced Coffee")
