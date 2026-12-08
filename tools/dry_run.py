@@ -12,6 +12,7 @@ import app as A, seed, db  # noqa
 
 def fresh():
     seed.seed(DBFILE)
+    A.login_throttle = A.logic.LoginThrottle()   # every check starts without a login lockout
     return A.app.test_client()
 
 def q(sql, *args):
@@ -155,7 +156,7 @@ probe("Remove-from-cart request with a non-numeric item_id", lambda c: (lambda r
 probe("Track order with very long number", lambda c: (lambda r: {"result": f"HTTP {r.status_code}", "ok": r.status_code < 500})(c.get("/?order_no=" + "9"*40)))
 probe("Name with HTML tags is escaped on the staff page", lambda c: (lambda: (add(c,4,1), c.post("/order", data={"student_name":"<b>x</b>"}), login(c), (lambda t: {"result": "escaped" if "&lt;b&gt;" in t else "NOT escaped", "ok": "&lt;b&gt;" in t})(html(c.get("/staff/orders"))))[-1])())
 probe("Place order twice by re-submitting the same form after success (cart already cleared)", lambda c: (lambda: (add(c,4,1), c.post("/order", data={"student_name":"A"}), (lambda r: {"result": f"second submit message: '{msg(c.post('/order', data={'student_name':'A'}, follow_redirects=True))}'", "ok": True})(None))[-1])())
-probe("Staff login page accepts unlimited wrong passwords (no lockout)", lambda c: {"result": "10 wrong attempts all answered with HTTP " + str({c.post('/staff/login', data={'username':'staff01','password':f'bad{i}'}).status_code for i in range(10)}), "ok": False})
+probe("Staff login is blocked after 5 wrong passwords", lambda c: (lambda: [c.post('/staff/login', data={'username':'staff01','password':f'bad{i}'}) for i in range(5)] and (lambda r: {"result": msg(r), "ok": "Too many failed attempts" in msg(r)})(c.post('/staff/login', data={'username':'staff01','password':'Canteen123'}, follow_redirects=True)))())
 probe("State-changing POST without any CSRF token is accepted", lambda c: (lambda r: {"result": f"POST /cart/add without token -> HTTP {r.status_code} (no token required)", "ok": False})(c.post("/cart/add", data={"item_id":1,"quantity":1})))
 probe("Cart quantity field larger than 20 for one item via two adds", lambda c: (lambda: (add(c,4,15), (lambda r: {"result": msg(r), "ok": "at most 20" in msg(r)})(add(c,4,10)))[-1])())
 probe("API: POST /api/orders with item_id as text", lambda c: (lambda r: {"result": f"HTTP {r.status_code} {json.dumps(r.get_json())}", "ok": r.status_code == 400})(c.post("/api/orders", json={"student_name":"A","items":[{"item_id":"x","quantity":1}]})))
