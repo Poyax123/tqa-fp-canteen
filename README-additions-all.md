@@ -219,3 +219,26 @@ Run only the smoke tests: `robot --include smoke --outputdir evidence/m5-smoke t
 2. Pick the environment "Campus Canteen Local" and set the current value of `staffPassword` (it is not stored in the exported file).
 3. Run `python app/seed.py`, start the app, then run the collection with the Collection Runner (all 10 requests).
 >>>>>>> 0e8105b (Milestone 5)
+
+## Final version (tag `final`)
+
+### Fixes since version 1
+| Issue | Problem | Fix |
+|---|---|---|
+| #6 | Remove from cart crashed (HTTP 500) when item_id was not a number | `logic.parse_id`, used by the cart routes |
+| #7 | Track your order crashed on special digits such as the superscript 2 | the order number is read with `logic.parse_id` |
+| #8 | Menu names that differ only by capital letters were accepted | `logic.normalize_name` and `COLLATE NOCASE` in the schema |
+| #9 | No limit on wrong staff passwords | `logic.LoginThrottle`: 5 wrong passwords block the login for 60 seconds |
+
+After pulling these changes, run `python app/seed.py` once to rebuild the database (the schema changed).
+
+### Run all tests
+1. Unit tests: `python -m pytest tests/unit -v`
+2. UI tests (app running in another window): `robot --outputdir evidence/final tests/robot`
+3. API tests: run the collection in `tests/postman/` with the Postman Collection Runner (environment `Campus Canteen Local`).
+
+Final results and evidence are in `evidence/final/` and in the final documentation PDF.
+
+### Known limitations
+- State-changing form requests have no CSRF token (not logged as a defect; recommended in the test summary).
+- Student orders cannot be cancelled or edited after they are placed.
